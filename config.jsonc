@@ -1,0 +1,67 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 34,
+    "margin-left": 10,
+    "margin-right": 10,
+    "margin-bottom": 5,
+    "spacing": 5,
+
+    "modules-left": ["clock", "custom/weather", "tray", "power-profiles-daemon"], 
+    "modules-center": ["hyprland/workspaces"],
+    "modules-right": ["custom/notification", "pulseaudio", "custom/power"],
+
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "all-outputs": true,
+        "persistent-workspaces": {
+            "*": 5 // Forces workspaces 1, 2, 3, 4, 5 to always show
+        }
+    },
+
+    "clock": {
+        "format": " {:%I:%M %p}",
+        "on-click": "~/.config/waybar/scripts/clock_toggle.sh", // Toggle script
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power Profile: {profile}",
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-icons": {
+            "headphone": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "pavucontrol"
+    },
+
+    "custom/weather": {
+        "format": " {}°C",
+        "interval": 3600,
+        "exec": "curl -s 'wttr.in/Jaipur?format=%t' | grep -oE '[0-9]+'"
+    },
+
+    "custom/notification": {
+        "format": "󰂚 Notifications",
+        "on-click": "swaync-client -t -sw"
+    },
+
+    "custom/power": {
+        "format": "⏻ ",
+        "on-click": "wlogout"
+    },
+
+    "tray": { "icon-size": 16, "spacing": 10 }
+}

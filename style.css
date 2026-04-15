@@ -1,0 +1,37 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", "Roboto";
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: rgba(15, 15, 20, 0.4); /* Glass Transparency */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    color: #cdd6f4;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #6c7086;
+}
+
+#workspaces button.active {
+    color: #89b4fa; /* Blue accent for active runs */
+    background: rgba(137, 180, 250, 0.1);
+    border-radius: 10px;
+}
+
+#cpu, #memory, #pulseaudio, #clock, #tray {
+    padding: 0 12px;
+    margin: 4px 2px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+/* Highlight CPU when you click for Performance Mode */
+#cpu:active {
+    background-color: #f38ba8;
+    color: #11111b;
+}
